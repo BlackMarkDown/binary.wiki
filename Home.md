@@ -29,3 +29,40 @@
     - 다시 초기화면으로 넘어감
   - 제대로 보냈을 경우, 상대방에게 '턴 종료' 패킷이 날라감.
     - '턴 종료' 패킷에는 0혹은1 정보와, 지금 내 턴인지 아닌지가 날라감.
+
+### 패킷 상세
+패킷은 [PacketName.js](PacketName.js)에 있음.
+- ```READY```
+  - Client --> Server
+  - 대기열에 들어가기 위해서 보냄
+  - Body: ```empty```
+- ```START```
+  - Client <-- Server
+  - 게임이 시작하면 보냄
+  - 패킷 받은 시간으로부터 3초 카운트다운, 그리고 그 이후로 게임 진행됨.
+    - 패킷 레이턴시가 있을 수 있으니, 나중에 '서버가 패킷 보낼 때의 시간'을 같이 보낼 예정
+  - Body: ``` { isMyTurn: true/false } ```
+- ```END_TURN```
+  - Client <--> Server
+    - Client --> Server
+      - 내 턴이 끝났을 때 서버로 보냄
+      - Body: ``` { oneOrZero: 0/1 } ```
+    - Client <-- Server 
+      - 상대방 턴이 끝났을 때 나에게 옴.
+      - Body: ``` { isMyTurn: true/false, oneOrZero: 0/1 } ```
+        - ```isMyTurn: true/false```
+          - 다음 턴이 내 턴인지
+        - ```oneOrZero: 0/1```
+          - 상대방이 말한 0 혹은 1
+- ```END_GAME```
+  - Client <-- Server
+  - 게임이 끝났을 때 옴.
+  - Body: ```{ isWinner: true/false, oneOrZero: 0/1 }```
+    - ```isWinner: true/false```
+      - 내가 이겼는지, 아니면 졌는지
+    - ```oneOrZero: 0/1```
+      - 마지막 플레이터가 말한 0 혹은 1
+- ```ELIMINATE```
+  - 1vs1 말고 free for all(전체 개인전)같은거 할 때 쓰려고 만들어 둔 패킷.
+  - 현재는 1vs1만 지원할 예정이니 아직 쓰지 않음.
+
