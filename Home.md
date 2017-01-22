@@ -31,7 +31,7 @@
     - '턴 종료' 패킷에는 0혹은1 정보와, 지금 내 턴인지 아닌지가 날라감.
 
 ### 패킷 상세
-패킷은 [PacketName.js](PacketName.js)에 있음.
+패킷 네임은 [/PacketName.js](https://github.com/BlackMarkDown/binary/blob/master/PacketName.js)에 있음.
 - ```READY```
   - Client --> Server
   - 대기열에 들어가기 위해서 보냄
